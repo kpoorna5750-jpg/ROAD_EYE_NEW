@@ -778,19 +778,6 @@ def render_detection(reports: list[dict]) -> None:
                     )
                     st.session_state["analysis_history"] = history[:10]
 
-                else:
-                    st.session_state["road_image_digest"] = image_digest
-                    st.session_state["road_image_analysis"] = analysis
-                    history = st.session_state.setdefault("analysis_history", [])
-                    history.insert(
-                        0,
-                        {
-                            "timestamp": datetime.now().isoformat(timespec="minutes"),
-                            **analysis,
-                        },
-                    )
-                    st.session_state["analysis_history"] = history[:10]
-
     analysis = st.session_state.get("road_image_analysis")
     if analysis:
         st.write("")
