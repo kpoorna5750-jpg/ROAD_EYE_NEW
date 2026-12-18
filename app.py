@@ -758,7 +758,7 @@ def render_detection(reports: list[dict]) -> None:
                     with st.spinner("Analyzing road condition..."):
                         analysis = analyze_road_image(image_bytes)
                 except (OpenAIError, RuntimeError, ValueError) as error:
-                    show_ai_error("image analysis", error)
+    st.error(f"Debug error ({type(error).__name__}): {error}")
                 else:
                     st.session_state["road_image_digest"] = image_digest
                     st.session_state["road_image_analysis"] = analysis
