@@ -753,12 +753,28 @@ def render_detection(reports: list[dict]) -> None:
                 if st.session_state.get("road_image_analysis")
                 else "Analyze Road"
             )
+           
             if st.button(analyze_label, type="primary", use_container_width=True):
                 try:
                     with st.spinner("Analyzing road condition..."):
                         analysis = analyze_road_image(image_bytes)
+
                 except (OpenAIError, RuntimeError, ValueError) as error:
-    st.error(f"Debug error ({type(error).__name__}): {error}")
+                    st.error(f"Debug error ({type(error).__name__}): {error}")
+
+                else:
+                    st.session_state["road_image_digest"] = image_digest
+                    st.session_state["road_image_analysis"] = analysis
+                    history = st.session_state.setdefault("analysis_history", [])
+                    history.insert(
+                        0,
+                        {
+                            "timestamp": datetime.now().isoformat(timespec="minutes"),
+                            **analysis,
+                        },
+                    )
+                    st.session_state["analysis_history"] = history[:10]
+
                 else:
                     st.session_state["road_image_digest"] = image_digest
                     st.session_state["road_image_analysis"] = analysis
